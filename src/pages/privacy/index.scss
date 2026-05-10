@@ -1,0 +1,32 @@
+.privacy {
+  padding: 32rpx;
+  background: #fff;
+  min-height: 100vh;
+
+  &__title {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 32rpx;
+    text-align: center;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__subtitle {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #333;
+    margin-top: 32rpx;
+    margin-bottom: 16rpx;
+  }
+
+  &__text {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.8;
+  }
+}

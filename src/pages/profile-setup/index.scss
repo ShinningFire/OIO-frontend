@@ -1,0 +1,244 @@
+﻿.ps {
+  min-height: 100vh;
+  background: #fff;
+  position: relative;
+
+
+  &__top {
+    position: relative;
+    overflow: visible;
+    min-height: 420rpx;
+  }
+
+  &__top-bg {
+    display: block;
+    width: 100%;
+    z-index: 0;
+  }
+
+  &__header  {
+    position: absolute;
+    left: 40rpx;
+    right: 40rpx;
+    bottom: 165rpx;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+  &__title {
+    font-size: 65rpx;
+    font-weight: 800;
+    color: #111;
+    line-height: 1;
+  }
+
+  &__step {
+    font-size: 52rpx;
+    font-weight: 700;
+    color: #111;
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+  }
+
+  &__step-cur {
+    font-size: 52rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+  &__step-total {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+  // 波浪来自背景图，此处不需要 CSS 波浪
+  &__wave {
+    display: none;
+  }
+
+  // ── 主体 ──
+  &__body {
+    padding: 0 40rpx 220rpx;
+  }
+
+  // 头像区
+  &__avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 55rpx;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__avatar-ring {
+    width: 280rpx;
+    height: 280rpx;
+    border-radius: 50%;
+    border: 4rpx dashed #b2cc35;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__avatar-img {
+    width: 292rpx;
+    height: 292rpx;
+    border-radius: 50%;
+    border: 4rpx solid #111;
+  }
+
+  &__avatar-empty {
+    width: 252rpx;
+    height: 252rpx;
+    border-radius: 50%;
+    border: 4rpx solid #111;
+    background: rgba(198, 246, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__avatar-tip {
+    font-size: 46rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+  &__avatar-plus {
+    position: absolute;
+    right: 8rpx;
+    bottom: 8rpx;
+    width: 52rpx;
+    height: 52rpx;
+    border-radius: 50%;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__avatar-plus-text {
+    color: #fff;
+    font-size: 44rpx;
+    line-height: 1;
+    margin-top: -4rpx;
+  }
+
+  // 瀛楁琛?
+  &__field {
+    margin-bottom: 45rpx;
+  }
+
+  &__label {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 25rpx;
+  }
+
+  // 杈撳叆妗嗗鍣?
+  &__input-wrap {
+    background: #f3f3f3;
+    border: 1rpx solid #111;
+    border-radius: 20rpx;
+    padding: 0 24rpx;
+    display: flex;
+    align-items: center;
+    height: 88rpx;
+    width: 650rpx;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+
+  &__input {
+    width: 100%;
+    text-align: center;
+    font-size: 40rpx;
+    color: #111;
+  }
+
+  &__placeholder {
+    color: #bbb;
+  }
+
+  &__date-text {
+    width: 100%;
+    text-align: center;
+    font-size: 40rpx;
+    color: #111;
+  }
+
+  // 鎬у埆閫夋嫨
+  &__gender {
+    display: flex;
+    flex-direction: row;
+    gap: 20rpx;
+    justify-content: center;
+  }
+
+  &__gender-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 32rpx;
+    height: 72rpx;
+    margin-right: 40rpx;
+    border-radius: 16rpx;
+    border: 3rpx solid #b4cc33;
+    background: #fff;
+
+    &--active {
+      background: #c6f600;
+      border-color: #c6f600;
+    }
+  }
+
+  &__gender-emoji {
+    font-size: 36rpx;
+    margin-right: 8rpx;
+  }
+
+  &__gender-text {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+  &__gender-img {
+    height: 72rpx;
+    opacity: 0.5;
+    &--active { opacity: 1; }
+  }
+
+
+  &__footer {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom));
+    left: 40rpx;
+    right: 40rpx;
+    z-index: 10;
+  }
+
+  &__btn {
+    background: #111;
+    border-radius: 56rpx;
+    height: 104rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__btn-text {
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #c6f600;
+  }
+}

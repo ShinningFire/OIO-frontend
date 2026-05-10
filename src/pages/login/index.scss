@@ -1,0 +1,128 @@
+.login {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  // 全屏背景图
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+
+    &--placeholder {
+      background: #c8e6a0; // 背景图未填充时的占位色
+    }
+  }
+
+  // 内容层，flex 垂直排列
+  &__body {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: calc(env(safe-area-inset-top) + 120rpx);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 48rpx);
+    box-sizing: border-box;
+  }
+
+  // 顶部标题图区域
+  &__title-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__title {
+    width: 560rpx;
+  }
+
+  &__title--placeholder {
+    width: 560rpx;
+    height: 120rpx;
+    background: rgba(255, 255, 255, 0.5);
+    border: 3rpx dashed #aaa;
+    border-radius: 16rpx;
+  }
+
+  // 中间人物插画区域
+  &__role-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16rpx 0 32rpx;
+  }
+
+  &__role {
+    width: 640rpx;
+  }
+
+  &__role--placeholder {
+    width: 640rpx;
+    height: 480rpx;
+    background: rgba(255, 255, 255, 0.5);
+    border: 3rpx dashed #aaa;
+    border-radius: 24rpx;
+  }
+
+  // 微信登陆按钮（图片形式）
+  &__btn-wrap {
+    position: relative;
+    width: 480rpx;
+    margin-top: auto;
+    margin-bottom: 32rpx;
+  }
+
+  &__btn-img {
+    width: 100%;
+    display: block;
+
+    &--loading {
+      opacity: 0.6;
+    }
+  }
+
+  // 覆盖在按钮图上的透明点击热区
+  &__btn-hit {
+    position: absolute;
+    inset: 0;
+  }
+
+  // 底部协议
+  &__footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__checkbox {
+    width: 32rpx;
+    height: 32rpx;
+    border: 3rpx solid #999;
+    border-radius: 50%;
+    margin-right: 10rpx;
+    flex-shrink: 0;
+
+    &--checked {
+      background: #1aad19;
+      border-color: #1aad19;
+    }
+  }
+
+  &__footer-text {
+    font-size: 24rpx;
+    color: #666;
+  }
+
+  &__link {
+    font-size: 24rpx;
+    color: #1a6fc4;
+  }
+}
+

@@ -1,0 +1,93 @@
+.home {
+  width: 100%;
+  height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  // 顶部 Banner
+  &__banner {
+    flex: 0 0 38%;
+    background-color: #e0ee94;
+    background-image: url('https://7072-prod-d6gs83yb1b5e62be7-1423355584.tcb.qcloud.la/assets/images/index/newbanner.jpg');
+    background-size: 100% 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  // 三宫格 + 活动区 外层容器
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0 24rpx;
+    min-height: 0;
+  }
+
+  // 三宫格
+  &__grid {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    margin: 64rpx 0 44rpx 0;
+    gap: 16rpx;
+  }
+
+  &__grid-item {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 20rpx;
+    border: 1rpx solid #ebeec2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25rpx 5rpx;
+	height:440rpx;
+    box-shadow: 0 2rpx 12rpx #f7f7e9;
+    overflow: hidden;
+  }
+
+  &__grid-label {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #171717;
+    margin-bottom: 20rpx;
+  }
+
+  &__grid-desc-box {
+    background: #ecf3aa;
+    border-radius: 20rpx;
+    padding: 0rpx 14rpx;
+    margin-bottom: 24rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    color: #171717;
+    font-size: 20rpx;
+    text-align: center;
+
+  }
+
+ 
+
+  &__grid-img {
+    width: 100%;
+    height: 340rpx;
+    border-radius: 12rpx;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  // 限时活动 Banner
+  &__activity {
+    background-color: #f9f9f2;
+    border-radius: 28rpx;
+    overflow: hidden;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+	height:200rpx;
+  }
+}

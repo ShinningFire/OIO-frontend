@@ -1,0 +1,95 @@
+.pc {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  // 返回按钮
+  &__back-icon {
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + 110rpx);
+    left: 32rpx;
+    width: 48rpx;
+    height: 48rpx;
+    z-index: 10;
+  }
+
+  // 第一层：背景图，铺满全屏
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+
+    &--loaded {
+      opacity: 1;
+    }
+  }
+
+  // 毛玻璃遮罩：叠在背景图上，让整体更柔和
+  &__blur-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  // 第二层：人物图片，居中靠下，底部留出介绍区空间
+  &__person {
+    position: absolute;
+    bottom: 280rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 80vh;
+    z-index: 2;
+  }
+
+  // 第三层：Swiper 信息卡片，悬浮在底部
+  &__swiper {
+    position: absolute;
+    bottom: 20rpx;
+    left: 0;
+    right: 0;
+    height: 40vh;
+    z-index: 3;
+    background: transparent;
+  }
+
+  &__swiper-item {
+    height: 100%;
+  }
+
+  // 第四层：介绍面板，每个 SwiperItem 内
+  &__panel {
+    width: 90%;
+    height: 110%;
+    margin: 0 auto;
+    border-radius: 40rpx 40rpx 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28rpx;
+    box-sizing: border-box;
+  }
+
+  // 人物介绍图片，宽度撑满面板
+  &__summary {
+    width: 100%;
+  }
+
+  // 加好友按钮图片
+  &__add {
+    width: 50%;
+  }
+
+}

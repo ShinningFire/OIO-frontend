@@ -1,0 +1,121 @@
+.ne {
+  width: 100%;
+  min-height: 100vh;
+  // 三色渐变：左上→右下
+  background: linear-gradient(135deg, #e2f1f1 0%, #f2f7f1 50%, #fcfbf4 100%);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  // 顶部导航
+  &__nav {
+    padding-top: 95rpx;
+    height: 180rpx;
+    padding-left: 32rpx;
+    padding-right: 32rpx;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  &__back-icon {
+    width: 48rpx;
+    height: 48rpx;
+  }
+
+  &__publish-btn {
+    margin: 90rpx 52rpx 0;
+    background: #949292;
+    border-radius: 48rpx;
+    padding: 28rpx 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__publish-text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 12rpx;
+  }
+
+  // 引号装饰
+  &__quote-icon {
+    padding: 32rpx 40rpx 0;
+  }
+
+  &__quote-text {
+    font-size: 100rpx;
+    font-weight: 900;
+    color: #c8dede;
+    line-height: 1;
+    // 左引号效果
+    font-family: Georgia, serif;
+  }
+
+  // 输入卡片
+  &__card {
+    margin: 0rpx 32rpx 0;
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 24rpx;
+    position: relative;
+    box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+    min-height: 500rpx;
+  }
+
+  &__card-close {
+    position: absolute;
+    top: 16rpx;
+    right: 20rpx;
+    width: 48rpx;
+    height: 48rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__card-close-text {
+    font-size: 40rpx;
+    color: #bbb;
+    line-height: 1;
+  }
+
+  &__textarea {
+    width: 100%;
+    min-height: 460rpx;
+    font-size: 40rpx;
+    color: #565656;
+    line-height: 1.7;
+    box-sizing: border-box;
+    padding-top: 8rpx;
+  }
+
+  &__placeholder {
+    color: #bbb;
+    font-size: 30rpx;
+  }
+
+  // 底部标签
+  &__bottom-label {
+    margin-top: 40rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+  }
+
+  &__label-icon {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 8rpx;
+    background: #b0d0d0;
+  }
+
+  &__label-text {
+    font-size: 26rpx;
+    color: #888;
+  }
+}
