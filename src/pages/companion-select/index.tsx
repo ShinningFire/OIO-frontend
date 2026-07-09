@@ -1,92 +1,50 @@
 import { View, Text, Image, Input, ScrollView } from '@tarojs/components'
-import Taro from '@tarojs/taro'
-import { useState, useRef, useCallback } from 'react'
+import Taro, { useDidShow } from '@tarojs/taro'
+import { useState, useRef, useCallback, useEffect } from 'react'
+import { CharacterItem, queryCharacterList } from '../../services/character'
+import { store } from '../../store'
+import { companionSelectedAtom } from '../../store/companion'
 
 const isChinese = /[\u4e00-\u9fa5]/
 import './index.scss'
 
 const BACK_ICON = 'cloud://prod-d6gs83yb1b5e62be7.7072-prod-d6gs83yb1b5e62be7-1423355584/assets/images/company/png/back.png'
 
-const BASE = 'https://7072-prod-d6gs83yb1b5e62be7-1423355584.tcb.qcloud.la/assets/images'
-
-// Mock 角色列表，后续替换为真实数据
-const CHAR_LIST = [
-  {
-    id: 'tangru',
-    name: '唐蓿',
-    tag: '陪伴中',
-    desc: '阳光活泼的元气少女，热爱生活，擅长治愈与鼓励。',
-    avatar: `${BASE}/唐蓓.jpg`,
-  },
-  {
-    id: 'zwx',
-    name: '张无限',
-    tag: '陪伴中',
-    desc: '聪明机智的策划师，思维敏捷，总能找到解决问题的关键。',
-    avatar: `${BASE}/张无限.jpg`,
-  },
-  {
-    id: 'skss',
-    name: '司空闪闪',
-    tag: '陪伴中',
-    desc: '超能好奇的冒险家，喜欢探索新鲜事物，充满活力与想象力。',
-    avatar: `${BASE}/司空闪闪.jpg`,
-  },
-  {
-    id: 'zql',
-    name: '周期律',
-    tag: '陪伴中',
-    desc: '温柔专注的科学家，热衷研究，讨伐浪费任何时间。',
-    avatar: `${BASE}/周期律.jpg`,
-  },
-  {
-    id: 'yl',
-    name: '杨麟',
-    tag: '陪伴中',
-    desc: '沉稳内敛的设计师，注重细节，用创意打动人心。',
-    avatar: `${BASE}/杨麟.jpg`,
-  },
-  {
-    id: 'kemick',
-    name: 'Kemick',
-    tag: '陪伴中',
-    desc: '来自远方的神秘旅人，博闻强识，擅长跨文化交流与倾听。',
-    avatar: `${BASE}/Kemick.jpg`,
-  },
-  {
-    id: 'rosetta',
-    name: 'Rosetta',
-    tag: '陪伴中',
-    desc: '温暖优雅的语言学家，善于表达情感，总能说到心坎里。',
-    avatar: `${BASE}/Rosetta.jpg`,
-  },
-  {
-    id: 'wenxin',
-    name: '文心',
-    tag: '陪伴中',
-    desc: '才思敏捷的文学创作者，以文字为桥，连接彼此的灵魂。',
-    avatar: `${BASE}/文心.jpg`,
-  },
-  {
-    id: 'qincen',
-    name: '秦岑',
-    tag: '陪伴中',
-    desc: '冷静睿智的战略家，逻辑清晰，在迷雾中为你指引方向。',
-    avatar: `${BASE}/秦岺.jpg`,
-  },
-]
-
 export default function CompanionSelect() {
-  const [selected, setSelected] = useState('zwx')
+  const [selected, setSelected] = useState('')
+  const [charList, setCharList] = useState<CharacterItem[]>([])
+  const [filteredList, setFilteredList] = useState<CharacterItem[]>([])
   const [keyword, setKeyword] = useState('')
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useDidShow(() => {
+    queryCharacterList()
+      .then((list) => {
+        setCharList(list)
+        setFilteredList(list)
+        const currentSelected = store.get(companionSelectedAtom)
+        if (currentSelected?.id) {
+          setSelected(currentSelected.id)
+          return
+        }
+
+        if (!selected && list.length > 0) setSelected(list[0].id)
+      })
+      .catch((err) => {
+        console.error('获取角色列表失败', err)
+        Taro.showToast({ title: '角色加载失败', icon: 'none' })
+      })
+  })
 
   const handleBack = () => Taro.navigateBack()
 
   const handleConfirm = () => {
-    const char = CHAR_LIST.find(c => c.id === selected)
-    // companion 是 tabbar 页面，不能用 navigateTo，先把参数存到 storage 再 switchTab
-    Taro.setStorageSync('companionSelected', { id: selected, name: char?.name ?? '' })
+    const char = charList.find(c => c.id === selected)
+    if (!char) {
+      Taro.showToast({ title: '请选择角色', icon: 'none' })
+      return
+    }
+    store.set(companionSelectedAtom, { id: selected, name: char?.name ?? '' })
     Taro.switchTab({ url: '/pages/companion/index' })
   }
 
@@ -101,9 +59,17 @@ export default function CompanionSelect() {
     }
   }, [])
 
-  const filtered = keyword
-    ? CHAR_LIST.filter(c => c.name.includes(keyword) || c.desc.includes(keyword))
-    : CHAR_LIST
+  useEffect(() => {
+    const normalized = keyword.trim()
+    if (!normalized) {
+      setFilteredList(charList)
+      return
+    }
+
+    setFilteredList(
+      charList.filter(c => c.name.includes(normalized) || c.desc.includes(normalized)),
+    )
+  }, [keyword])
 
   return (
     <View className='cs'>
@@ -128,7 +94,7 @@ export default function CompanionSelect() {
 
       {/* 角色列表 */}
       <ScrollView className='cs__list' scrollY enableFlex>
-        {filtered.map((char) => (
+        {filteredList.map((char) => (
           <View
             key={char.id}
             className={`cs__item${selected === char.id ? ' cs__item--active' : ''}`}

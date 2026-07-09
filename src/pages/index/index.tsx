@@ -15,7 +15,7 @@ const GRID_ITEMS = [
     label: '本月寿星',
     desc: '一起祝TA生日快乐',
     img: 'https://7072-prod-d6gs83yb1b5e62be7-1423355584.tcb.qcloud.la/assets/images/index/brithday.jpg',
-    url: '',
+    url: '/pages/birthday/index',
   },
   {
     label: '活动抢先看',
@@ -27,6 +27,11 @@ const GRID_ITEMS = [
 
 export default function Index() {
   useLoad(() => {
+    const token = Taro.getStorageSync('token')
+    if (!token) {
+      Taro.reLaunch({ url: '/pages/login/index' })
+      return
+    }
     console.log('Page loaded.')
   })
 

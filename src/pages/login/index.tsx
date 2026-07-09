@@ -1,9 +1,7 @@
 ﻿import { View, Image, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState } from 'react'
-import { userAtom } from '../../store/user'
-import { store } from '../../store'
-import { wechatLogin, WechatProfile } from '../../services/auth'
+import { wechatLogin } from '../../services/auth'
 import './index.scss'
 
 // 云存储 fileID
@@ -29,37 +27,18 @@ export default function Login() {
       const loginRes = await Taro.login()
       if (!loginRes.code) throw new Error('未获取到微信登录 code')
 
-      let profile: WechatProfile | undefined
-      try {
-        const profileRes = await Taro.getUserProfile({ desc: '用于完善个人资料' })
-        profile = profileRes.userInfo as WechatProfile
-      } catch (e) {
-        profile = undefined
-      }
-
-      const authRes = await wechatLogin({ code: loginRes.code, userInfo: profile })
-
-      const finalUserInfo = authRes.userInfo || {
-        nickname: profile?.nickName || '微信用户',
-        avatarUrl: profile?.avatarUrl || '',
-      }
-
-      store.set(userAtom, {
-        isLoggedIn: true,
-        token: authRes.token,
-        openId: authRes.openId || '',
-        userInfo: finalUserInfo,
-      })
-
-      Taro.setStorageSync('userInfo', {
-        isLoggedIn: true,
-        token: authRes.token,
-        openId: authRes.openId || '',
-        userInfo: finalUserInfo,
-      })
+      const authRes = await wechatLogin({ code: loginRes.code })
+      Taro.setStorageSync('token', authRes.data.token)
 
       Taro.showToast({ title: '登录成功', icon: 'success' })
-      setTimeout(() => Taro.navigateTo({ url: '/pages/profile-setup/index' }), 600)
+      const isNew = authRes.data.isNew !== false
+      setTimeout(() => {
+        if (isNew) {
+          Taro.navigateTo({ url: '/pages/profile-setup/index' })
+        } else {
+          Taro.reLaunch({ url: '/pages/index/index' })
+        }
+      }, 600)
     } catch (err) {
       console.error('微信登录失败', err)
       Taro.showToast({ title: '登录失败，请稍后重试', icon: 'none' })

@@ -3,12 +3,11 @@
   background: #f5f5f5;
   display: flex;
   flex-direction: column;
-  padding-bottom: 140rpx;
 
   // 顶部头像区
   &__header {
-    background: #c6f600;
-    padding: calc(env(safe-area-inset-top) + 80rpx) 0 60rpx;
+    background: #daf160;
+    padding: calc(env(safe-area-inset-top) + 140rpx) 0 60rpx;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -55,11 +54,9 @@
     gap: 16rpx;
   }
 
-  &__vip-icon-placeholder {
+  &__vip-icon {
     width: 36rpx;
     height: 36rpx;
-    border-radius: 50%;
-    background: #c6f600;
     flex-shrink: 0;
   }
 
@@ -93,11 +90,9 @@
     gap: 20rpx;
   }
 
-  &__item-icon-placeholder {
+  &__item-icon {
     width: 44rpx;
     height: 44rpx;
-    border-radius: 50%;
-    background: #e8e8e8;
     flex-shrink: 0;
   }
 
@@ -148,20 +143,34 @@
   // 底部分享按钮
   &__share-btn {
     position: fixed;
-    bottom: calc(env(safe-area-inset-bottom) + 40rpx);
+    bottom: calc(env(safe-area-inset-bottom) + 100rpx);
     left: 32rpx;
     right: 32rpx;
     height: 96rpx;
-    background: #c6f600;
+    background: #daf160;
     border-radius: 48rpx;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  &__share-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12rpx;
+  }
+
   &__share-text {
     font-size: 32rpx;
     font-weight: 700;
     color: #111;
+    margin-right:10rpx;
+  }
+
+  &__share-candy-icon {
+    width: 36rpx;
+    height: 36rpx;
+    flex-shrink: 0;
   }
 }

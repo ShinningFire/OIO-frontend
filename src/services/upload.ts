@@ -32,3 +32,4 @@ export async function uploadImage(localPath: string, openId: string): Promise<st
     })
   })
 }
+

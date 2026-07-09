@@ -1,14 +1,32 @@
 import { View, Text } from '@tarojs/components'
 import Taro, { useDidShow, useDidHide } from '@tarojs/taro'
 import { useState, useEffect, useRef } from 'react'
+import { startAccompanyActivity, endAccompanyActivity } from '../../services/accompany'
+import { store } from '../../store'
+import { companionActivityResultAtom } from '../../store/companion'
 import './index.scss'
 
-const MOCK_USER_ID = 'user_001'
-const API_URL = 'https://mock.example.com/api/companion/action'
+const formatDateTime = (date: Date) => {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  const h = String(date.getHours()).padStart(2, '0')
+  const min = String(date.getMinutes()).padStart(2, '0')
+  const s = String(date.getSeconds()).padStart(2, '0')
+  return `${y}-${m}-${d} ${h}:${min}:${s}`
+}
 
 export default function CompanionActive() {
+  const router = Taro.getCurrentInstance().router
+  const choiceType = router?.params?.choiceType || 'study'
+  const companionID = router?.params?.companionID || ''
+
   const [seconds, setSeconds] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [activityId, setActivityId] = useState('')
+  const [activityStartTime, setActivityStartTime] = useState('')
+  const [ending, setEnding] = useState(false)
+
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const secondsRef = useRef(0)
 
@@ -32,6 +50,30 @@ export default function CompanionActive() {
     return () => stopTimer()
   }, [])
 
+  useEffect(() => {
+    const createActivity = async () => {
+      if (!choiceType || !companionID) {
+        Taro.showToast({ title: '缺少陪伴参数', icon: 'none' })
+        return
+      }
+
+      try {
+        const startTime = formatDateTime(new Date())
+        const id = await startAccompanyActivity({
+          accompanyMode: choiceType,
+          accompanyCharacter: companionID,
+          accompanyStartTime: startTime,
+        })
+        setActivityId(id)
+        setActivityStartTime(startTime)
+      } catch (e) {
+        Taro.showToast({ title: '开始陪伴失败', icon: 'none' })
+      }
+    }
+
+    createActivity()
+  }, [choiceType, companionID])
+
   useDidHide(() => stopTimer())
   useDidShow(() => { if (!paused) startTimer() })
 
@@ -41,36 +83,51 @@ export default function CompanionActive() {
       setPaused(false)
       startTimer()
     } else {
-      // 暂停：停止计时，上报暂停时间点
+      // 暂停：停止计时
       stopTimer()
       setPaused(true)
-      Taro.request({
-        url: API_URL,
-        method: 'POST',
-        data: {
-          action: 'pause',
-          userId: MOCK_USER_ID,
-          pauseAt: secondsRef.current,
-        },
-        fail: () => { /* 静默失败 */ },
-      })
     }
   }
 
-  const handleEnd = () => {
+  const handleEnd = async () => {
+    if (ending) return
+
+    if (!activityId) {
+      Taro.showToast({ title: '活动未创建，请稍后再试', icon: 'none' })
+      return
+    }
+
+    setEnding(true)
     stopTimer()
-    Taro.request({
-      url: API_URL,
-      method: 'POST',
-      data: {
-        action: 'end',
-        userId: MOCK_USER_ID,
-        endAt: secondsRef.current,
-      },
-      complete: () => {
-        Taro.navigateBack()
-      },
-    })
+
+    try {
+      const endTime = formatDateTime(new Date())
+      const apiResponse = await endAccompanyActivity({
+        activityId,
+        accompanyEndTime: endTime,
+      })
+
+      const responseData = (apiResponse?.data || {}) as Record<string, any>
+
+      store.set(companionActivityResultAtom, {
+        activityId: String(responseData.activityId ?? activityId ?? ''),
+        accompanyMode: String(responseData.accompanyMode ?? choiceType ?? ''),
+        companionID: String(responseData.accompanyCharacter ?? companionID ?? ''),
+        accompanyStartTime: String(responseData.accompanyStartTime ?? activityStartTime ?? ''),
+        accompanyEndTime: String(responseData.accompanyEndTime ?? endTime),
+        durationSeconds: Number(responseData.durationSeconds ?? responseData.duration ?? secondsRef.current ?? 0),
+        apiResponse,
+      })
+
+      Taro.redirectTo({ url: '/pages/companion-result/index' })
+    } catch (e) {
+      Taro.showToast({ title: '结束陪伴失败', icon: 'none' })
+      if (!paused) {
+        startTimer()
+      }
+    } finally {
+      setEnding(false)
+    }
   }
 
   const formatTime = (s: number) => {

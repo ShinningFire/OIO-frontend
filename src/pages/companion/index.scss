@@ -97,6 +97,11 @@
     height: 100rpx;
     margin-bottom: 3rpx;
     box-shadow: 0 4rpx 16rpx rgba(231, 231, 241, 0.9);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &__mode-item--active {
+    background: #daf160;
   }
 
   &__mode-icon {
@@ -217,17 +222,6 @@
     justify-content: center;
     overflow: hidden;
     gap: 8rpx;
-  }
-
-  &__slide-trail {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.12);
-    border-radius: 20rpx 0 0 20rpx;
-    pointer-events: none;
-    transition: width 0.05s linear;
   }
 
   &__slide-hint {

@@ -1,0 +1,147 @@
+.ss {
+  height: 100vh;
+  background: linear-gradient(to bottom, #fddb5d 0%, #f5f5f9 20%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &__nav {
+    padding: calc(env(safe-area-inset-top) + 95rpx) 32rpx 20rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+  }
+
+  &__back-btn {
+    width: 60rpx;
+    height: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__back-icon {
+    width: 40rpx;
+    height: 40rpx;
+  }
+
+  &__nav-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+  &__list {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20rpx 32rpx 0 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 16rpx;
+    overflow-y: auto;
+  }
+
+  &__item {
+    border-radius: 25rpx;
+    padding: 24rpx 28rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20rpx;
+    border: 4rpx solid transparent;
+    flex-shrink: 0;
+
+    &--active {
+      border-color: #daf160;
+      background: #fcf6e0;
+    }
+  }
+
+  &__radio {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    border: 3rpx solid #ccc;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--checked {
+      border-color: #fedb5e;
+      background: #fedb5e;
+    }
+  }
+
+  &__radio-check {
+    width: 20rpx;
+    height: 12rpx;
+    border-left: 4rpx solid #111;
+    border-bottom: 4rpx solid #111;
+    transform: rotate(-45deg) translateY(-5rpx);
+  }
+
+  &__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+  }
+
+  &__name-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16rpx;
+  }
+
+  &__name {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+  &__tag {
+    background: #fef4c8;
+    border-radius: 20rpx;
+    padding: 4rpx 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__tag-text {
+    font-size: 22rpx;
+    color: #bc9b47;
+    line-height: 1;
+  }
+
+  &__desc {
+    font-size: 24rpx;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  &__confirm-btn {
+    flex-shrink: 0;
+    margin: 16rpx 32rpx 45rpx;
+    height: 96rpx;
+    background: #daf160;
+    border-radius: 48rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__confirm-text {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #111;
+  }
+
+}

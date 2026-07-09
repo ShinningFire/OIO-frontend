@@ -15,9 +15,12 @@ export default defineAppConfig({
     'pages/agreement/index',
     'pages/companion/index',
     'pages/companion-select/index',
+    'pages/sound-select/index',
     'pages/companion-active/index',
+    'pages/companion-result/index',
     'pages/post/index',
     'pages/note-edit/index',
+    'pages/birthday/index',
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -35,7 +38,7 @@ export default defineAppConfig({
       { pagePath: 'pages/index/index',     text: '首页' },
       { pagePath: 'pages/companion/index', text: '陪伴' },
       { pagePath: 'pages/messages/index',  text: '消息' },
-      { pagePath: 'pages/note/index',      text: '空间' },
+      { pagePath: 'pages/note-edit/index', text: '空间' },
       { pagePath: 'pages/my/index',        text: '我的' },
     ]
   }

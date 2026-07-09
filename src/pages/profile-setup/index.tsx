@@ -2,7 +2,6 @@
 import Taro from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { profileAtom, ProfileState } from '../../store/profile'
-import { userAtom } from '../../store/user'
 import { store } from '../../store'
 import { uploadImage } from '../../services/upload'
 import './index.scss'
@@ -14,7 +13,15 @@ function saveField(patch: Partial<ProfileState>) {
   const current = store.get(profileAtom)
   const next = { ...current, ...patch }
   store.set(profileAtom, next)
-  Taro.setStorageSync('profileInfo', next)
+}
+
+function commitProfile(payload: Pick<ProfileState, 'avatar' | 'nickname' | 'birthday' | 'gender'>) {
+  const current = store.get(profileAtom)
+  const next = {
+    ...current,
+    ...payload,
+  }
+  store.set(profileAtom, next)
 }
 
 export default function ProfileSetup() {
@@ -24,17 +31,11 @@ export default function ProfileSetup() {
   const [gender, setGender] = useState<'male' | 'female'>('male')
 
   useEffect(() => {
-    try {
-      const stored = Taro.getStorageSync('profileInfo')
-      const source = stored || store.get(profileAtom)
-      if (source.avatar)   setAvatar(source.avatar)
-      if (source.nickname) setNickname(source.nickname)
-      if (source.birthday) setBirthday(source.birthday)
-      if (source.gender)   setGender(source.gender as 'male' | 'female')
-      if (stored) store.set(profileAtom, stored)
-    } catch (e) {
-      console.log('读取缓存失败', e)
-    }
+    const source = store.get(profileAtom)
+    if (source.avatar) setAvatar(source.avatar)
+    if (source.nickname) setNickname(source.nickname)
+    if (source.birthday) setBirthday(source.birthday)
+    if (source.gender) setGender(source.gender as 'male' | 'female')
   }, [])
 
   const handleChooseAvatar = async () => {
@@ -45,12 +46,13 @@ export default function ProfileSetup() {
       setAvatar(localPath)
       Taro.showLoading({ title: '上传中...' })
       try {
-        const fileID = await uploadImage(localPath, store.get(userAtom).openId)
+  const openId = Taro.getStorageSync('token') || ''
+        const fileID = await uploadImage(localPath, openId)
         setAvatar(fileID)
         saveField({ avatar: fileID })
       } catch {
         saveField({ avatar: localPath })
-        Taro.showToast({ title: '上传失败，已暂存本地', icon: 'none' })
+        // Taro.showToast({ title: '上传失败，已暂存本地', icon: 'none' })
       } finally {
         Taro.hideLoading()
       }
@@ -65,7 +67,15 @@ export default function ProfileSetup() {
 
   const handleNext = () => {
     if (!nickname.trim()) { Taro.showToast({ title: '请输入昵称', icon: 'none' }); return }
-    saveField({ nickname: nickname.trim() })
+
+    // 下一步前将当前编辑信息一次性写入状态管理，确保下个页面读取到最新值
+    commitProfile({
+      avatar,
+      nickname: nickname.trim(),
+      birthday,
+      gender,
+    })
+
     Taro.navigateTo({ url: '/pages/profile-tags/index' })
   }
 

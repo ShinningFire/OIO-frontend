@@ -1,8 +1,9 @@
 import { View, Text, ScrollView, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { profileAtom } from '../../store/profile'
 import { store } from '../../store'
+import { submitOnboardingProfile } from '../../services/onboarding'
 import './index.scss'
 
 // 图标云存储地址
@@ -48,23 +49,6 @@ export default function ProfileTags() {
     selfImage: profile.tags?.selfImage || [],
   })
 
-  // 页面加载时从 Storage 恢复（持久化）
-  useEffect(() => {
-    try {
-      const stored = Taro.getStorageSync('profileInfo')
-      if (stored?.tags) {
-        setSelectedTags({
-          personality: stored.tags.personality || [],
-          daily: stored.tags.daily || [],
-          hobby: stored.tags.hobby || [],
-          selfImage: stored.tags.selfImage || [],
-        })
-      }
-    } catch (e) {
-      console.log('读取 Storage 失败', e)
-    }
-  }, [])
-
   // 计算已选标签总数
   const totalSelected = Object.values(selectedTags).reduce((sum, arr) => sum + arr.length, 0)
 
@@ -100,21 +84,47 @@ export default function ProfileTags() {
   }
 
   // 完成
-  const handleComplete = () => {
-    if (totalSelected < 3) {
-      Taro.showToast({ title: '请至少选择3个标签', icon: 'none' })
+  const handleComplete = async () => {
+    const missingCategories = (Object.keys(TAG_DATA) as TagCategory[])
+      .filter((category) => selectedTags[category].length === 0)
+      .map((category) => TAG_DATA[category].title)
+
+    if (missingCategories.length > 0) {
+      Taro.showToast({ title: `${missingCategories.join('、')}至少选1项`, icon: 'none' })
       return
     }
 
+    if (totalSelected < 4) {
+      Taro.showToast({ title: '请至少选择4个标签', icon: 'none' })
+      return
+    }
+
+    const latestProfile = store.get(profileAtom)
+
     const newProfile = {
-      ...profile,
+      ...latestProfile,
       tags: selectedTags,
     }
 
     // 更新 Jotai 状态
-  store.set(profileAtom, newProfile)
-    // 同步保存到本地存储（持久化）
-    Taro.setStorageSync('profileInfo', newProfile)
+    store.set(profileAtom, newProfile)
+
+    try {
+      await submitOnboardingProfile({
+        nickname: String(newProfile.nickname || ''),
+        birthday: String(newProfile.birthday || ''),
+        gender: String(newProfile.gender || ''),
+        avatarUrl: String(newProfile.avatar || ''),
+        personality: selectedTags.personality.join(','),
+        daily: selectedTags.daily.join(','),
+        hobbies: selectedTags.hobby.join(','),
+        selfPortrait: selectedTags.selfImage.join(','),
+      })
+    } catch (e) {
+      console.error('提交 onboarding 资料失败', e)
+      Taro.showToast({ title: '提交失败，请稍后重试', icon: 'none' })
+      return
+    }
 
     Taro.showToast({ title: '设置完成', icon: 'success' })
 
@@ -127,9 +137,9 @@ export default function ProfileTags() {
     ]
     BG_IMAGES.forEach((src) => Taro.getImageInfo({ src }))
 
-    // 跳转到角色选择页（清除页面栈）
+    // 跳转到首页（清除页面栈）
     setTimeout(() => {
-      Taro.reLaunch({ url: '/pages/addFriend/index' })
+      Taro.reLaunch({ url: '/pages/index/index' })
     }, 1000)
   }
 
@@ -146,7 +156,7 @@ export default function ProfileTags() {
         <View className='pt__title-bar'>
           <View className='pt__title-left'>
             <Text className='pt__title'>性格和喜好</Text>
-            <Text className='pt__subtitle'>选择3-5个标签，可以更精准地为你推荐</Text>
+            <Text className='pt__subtitle'>每个分类至少选1项，共选择4-5个标签</Text>
           </View>
           <View className='pt__step'>
             <Text className='pt__step-cur'>2</Text>
